@@ -149,14 +149,35 @@ h2 {
 .personal-projects-content {
   padding:8px 16px 0
 }
-.personal-projects-content::after {
-  content:"";
+.kobe-figure {
+  --art-width:min(100%, clamp(320px, 66%, 520px));
+  position:relative;
+  margin:0
+}
+.kobe-figure img {
   display:block;
-  width:min(100%, clamp(320px,66%,520px));
+  width:var(--art-width);
+  height:auto;
   aspect-ratio:2 / 1;
   margin:0 0 0 auto;
-  background:url("images/personal-projects-margin.webp") right bottom / 100% auto no-repeat;
+  object-fit:cover;
+  object-position:bottom;
   mask-image:linear-gradient(to bottom,transparent,#000 21%)
+}
+.kobe-figure figcaption {
+  position:absolute;
+  right:calc(var(--art-width) * .75);
+  bottom:25%;
+  padding:2px 4px;
+  color:#62472f;
+  background:rgba(255, 253, 248, .9);
+  border-radius:3px;
+  font:italic 15px/1.25 Georgia, serif;
+  white-space:nowrap
+}
+.kobe-figure figcaption span {
+  margin-left:3px;
+  font-size:1.2em
 }
 .personal-projects-content h2,.personal-projects-content dl {
   margin:0 0 12px
@@ -204,5 +225,8 @@ h2 {
 @media (max-width:600px) {
   .personal-projects-content {
     padding-inline:12px
+  }
+  .kobe-figure {
+    --art-width:78%
   }
 }
